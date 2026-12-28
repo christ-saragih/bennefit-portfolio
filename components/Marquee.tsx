@@ -12,6 +12,9 @@ const ITEMS = [
   "Tailwind CSS",
   "Node.js",
   "Flutter",
+  "PostgreSQL",
+  "Python",
+  "Airflow",
 ];
 
 // Brutalist scrolling ticker — a hard-to-fake, intentional design element.

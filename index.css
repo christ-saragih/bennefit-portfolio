@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-paper text-ink dark:bg-night dark:text-chalk font-sans transition-colors duration-300 overflow-x-hidden;
+    @apply overflow-x-hidden font-sans transition-colors duration-300 bg-paper text-ink dark:bg-night dark:text-chalk;
   }
 }
 
@@ -28,7 +28,7 @@
 
   /* Solid card with hard shadow (no glass, no blur) */
   .neo-card {
-    @apply bg-paper dark:bg-night border-2 border-ink dark:border-chalk shadow-neo dark:shadow-neo-chalk;
+    @apply border-2 bg-paper dark:bg-night border-ink dark:border-chalk shadow-neo dark:shadow-neo-chalk;
   }
 
   /* Interactive lift on hover for clickable cards */
@@ -38,7 +38,7 @@
 
   /* Button: hard shadow that "presses in" on hover */
   .neo-btn {
-    @apply inline-flex items-center justify-center gap-2 font-bold border-2 border-ink dark:border-chalk shadow-neo dark:shadow-neo-chalk transition-all duration-150 hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-1 active:translate-y-1 active:shadow-none;
+    @apply inline-flex items-center justify-center gap-2 font-bold transition-all duration-150 border-2 border-ink dark:border-chalk shadow-neo dark:shadow-neo-chalk hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:translate-x-1 active:translate-y-1 active:shadow-none;
   }
 
   /* Monospace bordered tag/chip */
@@ -49,12 +49,12 @@
 
   /* Form input */
   .neo-input {
-    @apply w-full bg-paper dark:bg-night border-2 border-ink dark:border-chalk px-4 py-3 font-medium text-ink dark:text-chalk placeholder-ink/40 dark:placeholder-chalk/40 focus:outline-none focus:shadow-neo dark:focus:shadow-neo-chalk transition-all;
+    @apply w-full px-4 py-3 font-medium transition-all border-2 bg-paper dark:bg-night border-ink dark:border-chalk text-ink dark:text-chalk placeholder-ink/40 dark:placeholder-chalk/40 focus:outline-none focus:shadow-neo dark:focus:shadow-neo-chalk;
   }
 
   /* Highlighter effect for emphasised words */
   .highlight {
-    @apply bg-accent text-ink px-2 box-decoration-clone;
+    @apply px-2 bg-accent text-ink box-decoration-clone;
   }
 
   /* Eyebrow / section label */

@@ -31,6 +31,7 @@ export type ProjectCategory =
 export type TechCategory =
   | "frontend"
   | "backend"
+  | "data"
   | "database"
   | "mobile"
   | "devops"

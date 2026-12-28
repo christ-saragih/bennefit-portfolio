@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "upload-assets": "node --env-file=.env.local scripts/upload-assets.mjs"
+    "upload-assets": "node --env-file=.env.local scripts/upload-assets.mjs",
+    "sync-images": "node --env-file=.env.local scripts/sync-project-images.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.108.2",

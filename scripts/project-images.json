@@ -1,0 +1,72 @@
+{
+  "wedding-invitation": {
+    "thumbnail": "1.webp",
+    "gallery": [
+      {
+        "file": "2.webp",
+        "alt": "Three phone screens: the opening page with the guest's name, the event schedule, and the RSVP form",
+        "caption": "Built mobile-first, since guests open it from WhatsApp. Each link greets the guest by name."
+      },
+      {
+        "file": "3.webp",
+        "alt": "Our Story section with tabs for each stage of the couple's relationship",
+        "caption": "The couple's story as a tabbed timeline, with photos and text managed from the admin panel."
+      },
+      {
+        "file": "4.webp",
+        "alt": "Ceremony and reception cards above an interactive map with venue markers",
+        "caption": "Event schedule with an interactive Leaflet map marking both venues."
+      },
+      {
+        "file": "5.webp",
+        "alt": "Admin guest list with invitation, opened, and RSVP counts",
+        "caption": "Guest management: Excel import, and a status for each invitation sent and opened. (Sample data)"
+      },
+      {
+        "file": "6.webp",
+        "alt": "Bulk invitation dialog with a template picker and a message preview",
+        "caption": "Bulk WhatsApp invitations: pick a template and preview each guest's personal message. (Sample data)"
+      },
+      {
+        "file": "7.webp",
+        "alt": "Admin RSVP table with attendance status and total headcount",
+        "caption": "RSVP recap with attendance and total headcount for planning. (Sample data)"
+      }
+    ]
+  },
+  "boocinz": {
+    "thumbnail": "1.webp",
+    "gallery": [
+      {
+        "file": "2.webp",
+        "alt": "Three phone screens: template gallery, a Yes/No question page, and the result page",
+        "caption": "Yes/No pages: pick a template, send the link, then see the answer. (Sample data)"
+      },
+      {
+        "file": "3.webp",
+        "alt": "Three phone screens of Kadoin gifts: a runaway gift, a wrapped gift, and a group Christmas tree",
+        "caption": "Kadoin gifts: a runaway present, layers to tear open, and a group guessing game. (Sample data)"
+      },
+      {
+        "file": "4.webp",
+        "alt": "Desktop editor with form fields on the left and a live phone preview on the right",
+        "caption": "Editor with live preview and autosave, including how the \"No\" button behaves."
+      },
+      {
+        "file": "5.webp",
+        "alt": "Admin template editor with metadata, HTML, CSS, and JS tabs beside a preview",
+        "caption": "Template editor: designs are data, so they are checked, previewed, and published without a deploy."
+      },
+      {
+        "file": "6.webp",
+        "alt": "Admin analytics with funnel rates against targets and a daily funnel table",
+        "caption": "First-party analytics that track the funnel against product targets. (Sample data)"
+      },
+      {
+        "file": "7.webp",
+        "alt": "Admin report review with a page preview, its content, and take-down actions",
+        "caption": "Moderation: review a reported page exactly as the recipient sees it, then take it down or dismiss. (Sample data)"
+      }
+    ]
+  }
+}

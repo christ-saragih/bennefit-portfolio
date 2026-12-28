@@ -65,9 +65,9 @@ const Contact: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           <ScrollReveal delay={100} className="space-y-6">
             <p className="text-lg leading-relaxed text-ink/80 dark:text-chalk/80">
-              I'm currently available for internship and full-time
-              opportunities. If you have any questions or just want to connect,
-              feel free to drop me a message!
+              I work full-time as an IT Data Engineer and take on side projects:
+              web apps, dashboards, automation, and data pipelines. Have an idea
+              or need a collaborator? Let's talk.
             </p>
           </ScrollReveal>
 

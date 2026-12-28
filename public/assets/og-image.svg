@@ -22,9 +22,9 @@
   <text x="70" y="436" font-family="'Space Grotesk', Arial, sans-serif" font-size="96" font-weight="700" fill="#1A1A18" letter-spacing="-2">CHRISTY SARAGIH</text>
 
   <!-- Role highlight -->
-  <rect x="72" y="498" width="592" height="74" fill="#FF9EC4" stroke="#1A1A18" stroke-width="4" />
-  <text x="96" y="547" font-family="'Space Mono', monospace" font-size="34" font-weight="700" fill="#1A1A18">FULLSTACK DEVELOPER</text>
+  <rect x="72" y="498" width="712" height="74" fill="#FF9EC4" stroke="#1A1A18" stroke-width="4" />
+  <text x="96" y="547" font-family="'Space Mono', monospace" font-size="30" font-weight="700" fill="#1A1A18">FULL-STACK DEVELOPER &amp; DATA ENGINEER</text>
 
   <!-- Bottom-right meta -->
-  <text x="1128" y="550" font-family="'Space Mono', monospace" font-size="26" font-weight="700" fill="#1A1A18" text-anchor="end" opacity="0.65">Bogor, Indonesia</text>
+  <text x="1128" y="550" font-family="'Space Mono', monospace" font-size="26" font-weight="700" fill="#1A1A18" text-anchor="end" opacity="0.65">Jakarta, Indonesia</text>
 </svg>

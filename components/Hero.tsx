@@ -108,7 +108,7 @@ const Hero: React.FC = () => {
 
             {/* Rotated sticker */}
             <div className="absolute -bottom-5 -left-5 rotate-[-6deg] neo bg-coral text-ink px-4 py-2 font-mono text-xs font-bold uppercase">
-              {"<Fullstack Dev />"}
+              {"<Web + Data />"}
             </div>
           </div>
         </div>

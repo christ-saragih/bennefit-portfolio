@@ -34,6 +34,7 @@ const EMPLOYMENT_LABEL: Record<string, string> = {
 const TECH_CATEGORY_LABEL: Record<TechCategory, string> = {
   frontend: "Frontend",
   backend: "Backend",
+  data: "Data",
   database: "Database",
   mobile: "Mobile",
   devops: "DevOps",
@@ -45,6 +46,7 @@ const TECH_CATEGORY_LABEL: Record<TechCategory, string> = {
 const TECH_CATEGORY_ORDER: TechCategory[] = [
   "frontend",
   "backend",
+  "data",
   "database",
   "mobile",
   "devops",

@@ -15,15 +15,17 @@ import type { ProjectChallenge } from '../types';
 const MAX_GALLERY = 6;
 
 const categoryColor = (category?: string) =>
-  category === 'Internship' ? 'bg-coral' : 'bg-grass';
+  category === 'Internship' ? 'bg-coral'
+    : category === 'Professional' ? 'bg-azure'
+      : 'bg-grass';
 
 /** Section heading: accent square + uppercase title, consistent across the page. */
 const SectionTitle: React.FC<{ icon: React.ReactNode; children: React.ReactNode }> = ({
   icon,
   children,
 }) => (
-  <h2 className="text-2xl font-bold uppercase tracking-tight mb-5 flex items-center gap-3">
-    <span className="neo bg-accent text-ink p-2 shrink-0">{icon}</span>
+  <h2 className="flex items-center gap-3 mb-5 text-2xl font-bold tracking-tight uppercase">
+    <span className="p-2 neo bg-accent text-ink shrink-0">{icon}</span>
     {children}
   </h2>
 );
@@ -39,7 +41,7 @@ const BulletList: React.FC<{ items: string[]; icon?: React.ReactNode }> = ({
         <span className="text-coral shrink-0 mt-0.5">
           {icon ?? <CheckCircle size={20} />}
         </span>
-        <span className="text-ink/85 dark:text-chalk/85 leading-relaxed">{item}</span>
+        <span className="leading-relaxed text-ink/85 dark:text-chalk/85">{item}</span>
       </li>
     ))}
   </ul>
@@ -47,11 +49,11 @@ const BulletList: React.FC<{ items: string[]; icon?: React.ReactNode }> = ({
 
 /** One labelled part of a technical challenge (Problem / Approach / Outcome). */
 const ChallengePart: React.FC<{ label: string; text: string }> = ({ label, text }) => (
-  <div className="border-l-2 border-ink/25 dark:border-chalk/25 pl-4">
+  <div className="pl-4 border-l-2 border-ink/25 dark:border-chalk/25">
     <p className="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-coral mb-1">
       {label}
     </p>
-    <p className="text-ink/85 dark:text-chalk/85 leading-relaxed">{text}</p>
+    <p className="leading-relaxed text-ink/85 dark:text-chalk/85">{text}</p>
   </div>
 );
 
@@ -84,7 +86,7 @@ const ChallengeCarousel: React.FC<{ challenges: ProjectChallenge[] }> = ({ chall
     >
       <GlassCard className="!p-6" hoverEffect={false}>
         <div className="flex items-start justify-between gap-4 mb-4">
-          <h3 className="font-bold uppercase tracking-wide">{challenge.title}</h3>
+          <h3 className="font-bold tracking-wide uppercase">{challenge.title}</h3>
           {total > 1 && (
             <span className="neo-tag shrink-0" aria-live="polite">
               {index + 1} / {total}
@@ -99,12 +101,12 @@ const ChallengeCarousel: React.FC<{ challenges: ProjectChallenge[] }> = ({ chall
       </GlassCard>
 
       {total > 1 && (
-        <div className="mt-4 flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-4 mt-4">
           <button
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous challenge"
-            className="neo-btn bg-paper dark:bg-night px-3 py-2"
+            className="px-3 py-2 neo-btn bg-paper dark:bg-night"
           >
             <ChevronLeft size={18} />
           </button>
@@ -128,7 +130,7 @@ const ChallengeCarousel: React.FC<{ challenges: ProjectChallenge[] }> = ({ chall
             type="button"
             onClick={() => go(1)}
             aria-label="Next challenge"
-            className="neo-btn bg-paper dark:bg-night px-3 py-2"
+            className="px-3 py-2 neo-btn bg-paper dark:bg-night"
           >
             <ChevronRight size={18} />
           </button>
@@ -149,7 +151,7 @@ const ProjectDetail: React.FC = () => {
 
   if (isLoading) {
     return (
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="min-h-screen px-4 pt-32 pb-20">
         <div className="max-w-5xl mx-auto">
           <Loader label="Loading project" />
         </div>
@@ -159,7 +161,7 @@ const ProjectDetail: React.FC = () => {
 
   if (isError) {
     return (
-      <section className="pt-32 pb-20 px-4 min-h-screen">
+      <section className="min-h-screen px-4 pt-32 pb-20">
         <div className="max-w-5xl mx-auto">
           <ErrorState message="Couldn't load this project." />
         </div>
@@ -169,9 +171,9 @@ const ProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 gap-4">
+      <div className="flex flex-col items-center justify-center min-h-screen gap-4 px-4 text-center">
         <h2 className="text-3xl font-bold uppercase">Project Not Found</h2>
-        <Link to="/projects" className="neo-btn bg-accent text-ink px-6 py-3 font-mono uppercase text-sm">Back to Projects</Link>
+        <Link to="/projects" className="px-6 py-3 font-mono text-sm uppercase neo-btn bg-accent text-ink">Back to Projects</Link>
       </div>
     );
   }
@@ -193,10 +195,10 @@ const ProjectDetail: React.FC = () => {
   const hasStar = !!(project.situation || project.task || contributions.length || results.length);
 
   return (
-    <section className="pt-32 pb-20 px-4 min-h-screen">
+    <section className="min-h-screen px-4 pt-32 pb-20">
       <div className="max-w-5xl mx-auto">
-        <Link to="/projects" className="inline-flex items-center gap-2 font-mono text-sm font-bold uppercase mb-8 group">
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+        <Link to="/projects" className="inline-flex items-center gap-2 mb-8 font-mono text-sm font-bold uppercase group">
+          <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
           Back to All Projects
         </Link>
 
@@ -209,19 +211,19 @@ const ProjectDetail: React.FC = () => {
               src={project.thumbnail}
               alt={project.name}
               wrapperClassName="w-full aspect-video"
-              className="block w-full h-full object-contain"
+              className="block object-contain w-full h-full"
             />
           </div>
         )}
 
         <div className="mb-10">
-          <div className="flex items-center gap-3 flex-wrap mb-4">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
             {project.category && (
               <span className={`neo-tag !text-ink ${categoryColor(project.category)}`}>
                 {project.category}
               </span>
             )}
-            <span className="neo-tag normal-case">{project.period}</span>
+            <span className="normal-case neo-tag">{project.period}</span>
             {project.isConfidential && (
               <span className="neo-tag inline-flex items-center gap-1.5">
                 <Lock size={12} />
@@ -232,10 +234,10 @@ const ProjectDetail: React.FC = () => {
           <h1 className="text-4xl md:text-6xl font-bold uppercase tracking-tight leading-[0.95]">
             {project.name}
           </h1>
-          <div className="h-2 w-24 bg-accent border-2 border-ink dark:border-chalk mt-4"></div>
+          <div className="w-24 h-2 mt-4 border-2 bg-accent border-ink dark:border-chalk"></div>
 
           {project.summary && (
-            <p className="mt-6 text-lg md:text-xl leading-relaxed text-ink/85 dark:text-chalk/85 max-w-3xl">
+            <p className="max-w-3xl mt-6 text-lg leading-relaxed md:text-xl text-ink/85 dark:text-chalk/85">
               {project.summary}
             </p>
           )}
@@ -243,10 +245,10 @@ const ProjectDetail: React.FC = () => {
 
         {/* Results strip — the numbers a recruiter should catch without reading */}
         {metrics.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+          <div className="grid grid-cols-2 gap-4 mb-10 md:grid-cols-4">
             {metrics.map((metric, i) => (
-              <div key={i} className="neo-card p-4">
-                <p className="text-2xl md:text-3xl font-bold leading-none">{metric.value}</p>
+              <div key={i} className="p-4 neo-card">
+                <p className="text-2xl font-bold leading-none md:text-3xl">{metric.value}</p>
                 <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-wide text-ink/65 dark:text-chalk/65">
                   {metric.label}
                 </p>
@@ -255,15 +257,15 @@ const ProjectDetail: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="space-y-12 lg:col-span-2">
             {/* ---------- Layer 1: STAR narrative, for recruiters ---------- */}
             {hasStar ? (
               <>
                 {project.situation && (
                   <div>
                     <SectionTitle icon={<AlertTriangle size={22} />}>The Problem</SectionTitle>
-                    <p className="text-ink/85 dark:text-chalk/85 leading-relaxed">
+                    <p className="leading-relaxed text-ink/85 dark:text-chalk/85">
                       {project.situation}
                     </p>
                   </div>
@@ -272,7 +274,7 @@ const ProjectDetail: React.FC = () => {
                 {project.task && (
                   <div>
                     <SectionTitle icon={<Target size={22} />}>The Goal</SectionTitle>
-                    <p className="text-ink/85 dark:text-chalk/85 leading-relaxed">
+                    <p className="leading-relaxed text-ink/85 dark:text-chalk/85">
                       {project.task}
                     </p>
                   </div>
@@ -312,32 +314,32 @@ const ProjectDetail: React.FC = () => {
             {displayedImages.length > 0 && (
               <div>
                 <SectionTitle icon={<ImageIcon size={22} />}>Gallery</SectionTitle>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                   {displayedImages.map((img, idx) => (
                     <figure
                       key={idx}
                       className="group relative neo-card !p-0 overflow-hidden flex flex-col transition-transform hover:-translate-y-1"
                     >
-                      <div className="relative w-full aspect-video overflow-hidden">
+                      <div className="relative w-full overflow-hidden aspect-video">
                         <SmartImage
                           src={img.url}
                           alt={img.alt ?? `${project.name} screenshot ${idx + 1}`}
                           wrapperClassName="w-full h-full"
-                          className="w-full h-full object-cover"
+                          className="object-cover w-full h-full"
                         />
-                        <span className="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/40 transition-colors">
-                          <span className="neo bg-accent text-ink p-2 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all">
+                        <span className="absolute inset-0 flex items-center justify-center transition-colors bg-ink/0 group-hover:bg-ink/40">
+                          <span className="p-2 transition-all scale-90 opacity-0 neo bg-accent text-ink group-hover:opacity-100 group-hover:scale-100">
                             <ZoomIn size={20} />
                           </span>
                         </span>
                       </div>
                       {img.caption && (
-                        <figcaption className="flex-none border-t-2 border-ink dark:border-chalk px-4 py-3">
+                        <figcaption className="flex-none px-4 py-3 border-t-2 border-ink dark:border-chalk">
                           {/* Exactly two lines: h-10 (2.5rem) = 2 × leading-5.
                               A fixed height rather than line-clamp alone, so every
                               card in a row ends at the same place and no third
                               line can peek out. Full text is in the lightbox. */}
-                          <span className="line-clamp-2 h-10 font-mono text-xs leading-5 text-ink/75 dark:text-chalk/75">
+                          <span className="h-10 font-mono text-xs leading-5 line-clamp-2 text-ink/75 dark:text-chalk/75">
                             {img.caption}
                           </span>
                         </figcaption>
@@ -359,12 +361,12 @@ const ProjectDetail: React.FC = () => {
                 </div>
 
                 {showViewMore && (
-                  <div className="mt-6 flex justify-center">
+                  <div className="flex justify-center mt-6">
                     <a
                       href={project.galleryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="neo-btn bg-accent text-ink px-6 py-3 font-mono text-sm uppercase group"
+                      className="px-6 py-3 font-mono text-sm uppercase neo-btn bg-accent text-ink group"
                     >
                       <ImageIcon size={18} />
                       View More
@@ -394,9 +396,9 @@ const ProjectDetail: React.FC = () => {
 
           {/* ---------- Sidebar ---------- */}
           <div className="lg:col-span-1">
-            <div className="sticky top-28 space-y-6">
+            <div className="sticky space-y-6 top-28">
               <GlassCard className="!p-6" hoverEffect={false}>
-                <div className="flex items-center gap-2 mb-4 font-bold uppercase tracking-wide">
+                <div className="flex items-center gap-2 mb-4 font-bold tracking-wide uppercase">
                   <Briefcase size={20} className="text-coral" />
                   <h3>At a Glance</h3>
                 </div>
@@ -441,7 +443,7 @@ const ProjectDetail: React.FC = () => {
               {/* Project Links — or, for internal work, why there aren't any */}
               {project.demoUrl || project.repoUrl ? (
                 <GlassCard className="!p-6" hoverEffect={false}>
-                  <div className="flex items-center gap-2 mb-4 font-bold uppercase tracking-wide">
+                  <div className="flex items-center gap-2 mb-4 font-bold tracking-wide uppercase">
                     <Globe size={20} className="text-coral" />
                     <h3>Project Links</h3>
                   </div>
@@ -451,10 +453,10 @@ const ProjectDetail: React.FC = () => {
                         href={project.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn bg-accent text-ink w-full px-4 py-3 justify-between group"
+                        className="justify-between w-full px-4 py-3 neo-btn bg-accent text-ink group"
                       >
                         <span className="font-bold">Live Demo</span>
-                        <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" />
+                        <ExternalLink size={16} className="transition-transform group-hover:translate-x-1" />
                       </a>
                     )}
                     {project.repoUrl && (
@@ -462,10 +464,10 @@ const ProjectDetail: React.FC = () => {
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="neo-btn bg-paper dark:bg-night w-full px-4 py-3 justify-between group"
+                        className="justify-between w-full px-4 py-3 neo-btn bg-paper dark:bg-night group"
                       >
                         <span className="font-bold">Source Code</span>
-                        <Github size={18} className="group-hover:rotate-12 transition-transform" />
+                        <Github size={18} className="transition-transform group-hover:rotate-12" />
                       </a>
                     )}
                   </div>
@@ -473,27 +475,29 @@ const ProjectDetail: React.FC = () => {
               ) : (
                 project.isConfidential && (
                   <GlassCard className="!p-6" hoverEffect={false}>
-                    <div className="flex items-center gap-2 mb-3 font-bold uppercase tracking-wide">
+                    <div className="flex items-center gap-2 mb-3 font-bold tracking-wide uppercase">
                       <Lock size={20} className="text-coral" />
                       <h3>Internal Project</h3>
                     </div>
                     <p className="text-sm leading-relaxed text-ink/80 dark:text-chalk/80">
                       Built for internal company use, so the source code and a live
-                      demo can't be shared publicly. The screenshots above show the
-                      work &mdash; happy to walk through the implementation in an interview.
+                      demo can't be shared publicly.{' '}
+                      {project.thumbnail || galleryImages.length > 0
+                        ? 'The screenshots above show the work — happy to walk through the implementation on a call.'
+                        : 'Happy to walk through the implementation on a call.'}
                     </p>
                   </GlassCard>
                 )
               )}
 
               <GlassCard className="!p-6" hoverEffect={false}>
-                <div className="flex items-center gap-2 mb-4 font-bold uppercase tracking-wide">
+                <div className="flex items-center gap-2 mb-4 font-bold tracking-wide uppercase">
                   <Layers size={20} className="text-coral" />
                   <h3>Tech Stack</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack?.map((tech, idx) => (
-                    <span key={idx} className="neo-tag normal-case text-sm px-3 py-1">
+                    <span key={idx} className="px-3 py-1 text-sm normal-case neo-tag">
                       {tech}
                     </span>
                   ))}

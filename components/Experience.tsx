@@ -15,7 +15,7 @@ const Experience: React.FC = () => {
         <ScrollReveal>
           <SectionHeader
             title="Working Experience"
-            subtitle="My professional journey in software development."
+            subtitle="My professional journey in software and data engineering."
           />
         </ScrollReveal>
 

@@ -6,9 +6,12 @@ import Projects from '../components/Projects';
 import Skills from '../components/Skills';
 import Contact from '../components/Contact';
 import { useLocation } from 'react-router-dom';
+import { useSeo } from '../hooks/useSeo';
+import { HOME_META } from '../lib/seo';
 
 const HomePage: React.FC = () => {
   const location = useLocation();
+  useSeo(HOME_META);
 
   useEffect(() => {
     // Check if there is a state request to scroll to a specific section

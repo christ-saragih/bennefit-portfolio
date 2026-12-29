@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -9,31 +9,32 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    // Check local storage first
-    const saved = localStorage.getItem('theme');
-    if (saved === 'dark' || saved === 'light') return saved;
-    // Then check system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light'; // Default to light — the brutalist look shines on paper
-  });
-
-  useEffect(() => {
-    const root = window.document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+// The `dark` class on <html> is the source of truth. The inline script in
+// index.html sets it before first paint, from the saved choice or the system setting.
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
   };
+};
+const getTheme = (): Theme =>
+  document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+const getServerTheme = (): Theme => 'light';
+
+const toggleTheme = () => {
+  const next: Theme = getTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.classList.toggle('dark', next === 'dark');
+  try {
+    localStorage.setItem('theme', next);
+  } catch {
+    // Storage blocked: the choice lasts until the page is closed.
+  }
+  listeners.forEach((notify) => notify());
+};
+
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ImageOff } from "lucide-react";
 
 interface SmartImageProps {
@@ -23,6 +23,15 @@ const SmartImage: React.FC<SmartImageProps> = ({
 }) => {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // On prerendered pages the image can finish before React attaches onLoad/onError.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img?.complete || !img.currentSrc) return;
+    if (img.naturalWidth > 0) setLoaded(true);
+    else setError(true);
+  }, []);
 
   return (
     <div className={`relative overflow-hidden ${wrapperClassName}`}>
@@ -40,6 +49,7 @@ const SmartImage: React.FC<SmartImageProps> = ({
         </div>
       ) : (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading={eager ? "eager" : "lazy"}

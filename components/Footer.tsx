@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useProfile, useSocialLinks } from '../hooks/usePortfolio';
 import { SOCIAL_ICONS } from '../lib/socialIcons';
 
@@ -6,12 +6,15 @@ const Footer: React.FC = () => {
   const { data: profile } = useProfile();
   const { data: socials } = useSocialLinks();
   const name = profile?.name ?? 'Bennefit Christy Saragih';
+  // Set in the browser: the prerendered HTML can be from last year.
+  const [year, setYear] = useState<number>();
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="border-t-2 border-ink dark:border-chalk mt-20 bg-paper dark:bg-night relative z-10">
       <div className="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="font-mono text-sm text-ink/70 dark:text-chalk/70 text-center md:text-left">
-          © {new Date().getFullYear()} {name}.
+          © {year} {name}.
           <span className="hidden sm:inline"> All rights reserved.</span>
         </p>
 

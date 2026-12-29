@@ -5,6 +5,8 @@ import Lightbox from '../components/Lightbox';
 import SmartImage from '../components/SmartImage';
 import { Loader, ErrorState } from '../components/States';
 import { useProject } from '../hooks/usePortfolio';
+import { useSeo } from '../hooks/useSeo';
+import { NOT_FOUND_META, projectMeta } from '../lib/seo';
 import {
   ArrowLeft, Calendar, MapPin, Layers, Briefcase, CheckCircle, Image as ImageIcon,
   ZoomIn, ExternalLink, Github, Globe, ArrowUpRight, Target, AlertTriangle, Wrench,
@@ -144,6 +146,7 @@ const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { data: project, isLoading, isError } = useProject(id ?? '');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  useSeo(project ? projectMeta(project) : isLoading || isError ? null : NOT_FOUND_META);
 
   useEffect(() => {
     window.scrollTo(0, 0);

@@ -1,8 +1,12 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Home, AlertTriangle } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
+import { NOT_FOUND_META } from '../lib/seo';
 
 const NotFound: React.FC = () => {
+  useSeo(NOT_FOUND_META);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);

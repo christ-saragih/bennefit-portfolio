@@ -40,7 +40,9 @@ TailwindCSS, desain **neo-brutalism**).
   Marquee & scroll-reveal tidak menghormati preferensi ini (bisa memicu mual).
 - [ ] **7. Analytics + deploy yang benar**
   Pasang Vercel Analytics / Plausible / GA4; deploy ke Vercel/Netlify.
-  Pertimbangkan `HashRouter` → `BrowserRouter` untuk URL bersih (perlu SPA fallback).
+  `HashRouter` → `BrowserRouter` + prerender untuk SEO sudah selesai ✅ (lihat
+  `scripts/prerender.mjs`). Setelah menambah project di Supabase, redeploy supaya
+  HTML dan `sitemap.xml` ikut diperbarui.
 - [x] **8. Audit kontras warna (WCAG)** ✅
   Teks `coral` di atas cream/pink kemungkinan gagal kontras AA.
 

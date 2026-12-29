@@ -185,9 +185,8 @@ contact_messages
 ## 7. Catatan / keputusan terbuka
 
 - **TanStack Query** disarankan; bila ingin paling ringan, boleh `useEffect` dulu.
-- **`BrowserRouter`**: untuk deep-link `/projects/:slug` yang SEO-friendly,
-  pertimbangkan pindah dari `HashRouter` (butuh SPA fallback di host) — lihat
-  ROADMAP utama poin 7.
+- **`BrowserRouter`**: sudah dipakai, dengan prerender dari Supabase saat build
+  (`scripts/prerender.mjs`). Env `VITE_SUPABASE_*` wajib ada saat build production.
 - **Edge Function** untuk notifikasi email contact form bersifat opsional.
 
 ---

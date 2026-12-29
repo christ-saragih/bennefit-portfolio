@@ -1,6 +1,6 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { Routes, Route } from 'react-router-dom';
+import { QueryClientProvider, type QueryClient } from '@tanstack/react-query';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -8,13 +8,13 @@ import AllProjects from './pages/AllProjects';
 import ProjectDetail from './pages/ProjectDetail';
 import NotFound from './pages/NotFound';
 import { ThemeProvider } from './context/ThemeContext';
-import { queryClient } from './lib/queryClient';
 
-const App: React.FC = () => {
+// The router is provided by the caller: BrowserRouter in index.tsx, StaticRouter
+// in entry-server.tsx.
+const App: React.FC<{ queryClient: QueryClient }> = ({ queryClient }) => {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <Router>
         <div className="relative min-h-screen font-sans selection:bg-accent selection:text-ink transition-colors duration-300">
 
           {/* Subtle graph-paper dot grid — flat, intentional, no gradient blobs */}
@@ -40,7 +40,6 @@ const App: React.FC = () => {
             <Footer />
           </div>
         </div>
-        </Router>
       </ThemeProvider>
     </QueryClientProvider>
   );

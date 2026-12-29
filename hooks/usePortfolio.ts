@@ -1,29 +1,36 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import * as api from "../lib/queries";
 
+// Only report an error when there is nothing to show: if a background refresh
+// fails (e.g. Supabase is down), the prerendered content stays on screen.
+function useContent<T>(options: UseQueryOptions<T>) {
+  const { data, isLoading, isLoadingError } = useQuery(options);
+  return { data, isLoading, isError: isLoadingError };
+}
+
 export const useProfile = () =>
-  useQuery({ queryKey: ["profile"], queryFn: api.getProfile });
+  useContent({ queryKey: ["profile"], queryFn: api.getProfile });
 
 export const useSocialLinks = () =>
-  useQuery({ queryKey: ["social_links"], queryFn: api.getSocialLinks });
+  useContent({ queryKey: ["social_links"], queryFn: api.getSocialLinks });
 
 export const useExperiences = () =>
-  useQuery({ queryKey: ["experiences"], queryFn: api.getExperiences });
+  useContent({ queryKey: ["experiences"], queryFn: api.getExperiences });
 
 export const useEducation = () =>
-  useQuery({ queryKey: ["education"], queryFn: api.getEducation });
+  useContent({ queryKey: ["education"], queryFn: api.getEducation });
 
 export const useCertifications = () =>
-  useQuery({ queryKey: ["certifications"], queryFn: api.getCertifications });
+  useContent({ queryKey: ["certifications"], queryFn: api.getCertifications });
 
 export const useSkills = () =>
-  useQuery({ queryKey: ["skills"], queryFn: api.getSkills });
+  useContent({ queryKey: ["skills"], queryFn: api.getSkills });
 
 export const useProjects = () =>
-  useQuery({ queryKey: ["projects"], queryFn: api.getProjects });
+  useContent({ queryKey: ["projects"], queryFn: api.getProjects });
 
 export const useProject = (slug: string) =>
-  useQuery({
+  useContent({
     queryKey: ["project", slug],
     queryFn: () => api.getProjectBySlug(slug),
     enabled: !!slug,

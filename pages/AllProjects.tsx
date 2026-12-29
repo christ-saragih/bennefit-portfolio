@@ -5,6 +5,8 @@ import { Loader, ErrorState } from '../components/States';
 import { useProjects } from '../hooks/usePortfolio';
 import { FolderGit2, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useSeo } from '../hooks/useSeo';
+import { PROJECTS_META } from '../lib/seo';
 
 const categoryColor = (category?: string) =>
   category === 'Internship' ? 'bg-coral'
@@ -13,6 +15,7 @@ const categoryColor = (category?: string) =>
 
 const AllProjects: React.FC = () => {
   const { data: projects, isLoading, isError } = useProjects();
+  useSeo(PROJECTS_META);
 
   useEffect(() => {
     window.scrollTo(0, 0);

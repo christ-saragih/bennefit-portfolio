@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "upload-assets": "node --env-file=.env.local scripts/upload-assets.mjs",
     "sync-images": "node --env-file=.env.local scripts/sync-project-images.mjs"
